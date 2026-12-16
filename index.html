@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Nizam Arabic — النظام الدبلوماسي المتكامل لإدارة المستندات والملفات والمصادر.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>NIZAM ARABIC | النظام الدبلوماسي الملكي</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <style>
+    :root{--bg:#080808;--panel:#151515;--panel2:#202020;--gold:#ffd700;--gold2:#c99b20;--cyan:#00d9ee;--muted:#a9a9a9;--green:#1ecb76;--red:#e34b4b}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(circle at 15% 0%,#302508 0,transparent 30%),radial-gradient(circle at 90% 80%,#06251e 0,transparent 25%),var(--bg);color:#fff;font-family:Tahoma,"Segoe UI",Arial,sans-serif;min-height:100vh;padding-bottom:86px}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    .topbar{position:sticky;top:0;z-index:30;background:#080808ed;backdrop-filter:blur(14px);border-bottom:1px solid #8c711e;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px;min-width:0}
+    .brand-mark{width:43px;height:43px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:25px;box-shadow:0 0 16px #ffd70055}
+    .brand-name{font-weight:900;color:var(--gold);letter-spacing:1px;font-size:17px}
+    .brand-sub{font-size:10px;color:#d4d4d4;margin-top:3px}
+    .top-actions{display:flex;gap:7px;align-items:center}
+    .icon-btn{border:1px solid #9b7a1d;background:#171717;color:var(--gold);border-radius:12px;padding:9px 11px}
+    .hero{margin:15px auto 12px;max-width:1050px;padding:25px 17px;text-align:center;border:1px solid #9d7e22;border-radius:22px;background:linear-gradient(145deg,#1b1b1b,#080808);box-shadow:0 14px 40px #0009}
+    .hero-logo{width:88px;height:88px;border-radius:50%;border:3px solid var(--gold);padding:8px;background:#080808;box-shadow:0 0 26px #ffd70055}
+    h1{font-size:clamp(25px,7vw,37px);color:var(--gold);margin:10px 0 5px;letter-spacing:1px}
+    .subtitle{color:var(--cyan);font-size:14px}
+    .hero p{line-height:1.8;color:#ddd;margin:13px auto 0;max-width:700px}
+    .container{max-width:1050px;margin:auto;padding:0 13px}
+    .section{display:none;animation:fade .2s ease}.section.active{display:block}
+    @keyframes fade{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+    .card{background:linear-gradient(145deg,#191919,#101010);border:1px solid #8e711f77;border-radius:19px;padding:17px;margin:13px 0;box-shadow:0 10px 26px #0007}
+    .card h2,.card h3{color:var(--gold);margin:0 0 12px}
+    .muted{color:var(--muted);line-height:1.8;font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    @media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    .tile{border:1px solid #9d7e225c;background:linear-gradient(145deg,#252525,#111);border-radius:16px;padding:15px 10px;text-align:center;color:#fff;min-height:116px}
+    .tile .emoji{font-size:31px;display:block;margin-bottom:7px}
+    .tile strong{color:var(--gold);display:block}
+    .tile small{color:#aaa;display:block;margin-top:5px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:12px;padding:12px 16px;background:linear-gradient(135deg,#ffe45c,#d6a900);color:#111;font-weight:900;text-decoration:none;margin:4px 2px;box-shadow:0 5px 15px #d6a90025}
+    .btn.secondary{background:#202020;color:var(--gold);border:1px solid #a17d1c;box-shadow:none}
+    .btn.blue{background:linear-gradient(135deg,#5beafa,#0796c5);color:#00151a}
+    .btn.green{background:linear-gradient(135deg,#36e58e,#0a9e57);color:#00190c}
+    .btn.red{background:#8c2525;color:#fff}
+    .btn.block{width:100%;margin:6px 0}
+    .field{margin:9px 0}
+    label{display:block;font-size:13px;color:#e8d48c;margin-bottom:5px}
+    input,select,textarea{width:100%;padding:12px;border-radius:11px;border:1px solid #80651e;background:#0d0d0d;color:#fff;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 2px #ffd70022}
+    textarea{min-height:95px;resize:vertical}
+    .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .row>*{flex:1}
+    .notice{padding:12px;border-radius:12px;background:#28210c;border:1px solid #9a781d;color:#ffe9a2;line-height:1.7;font-size:13px}
+    .item{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#202020;border:1px solid #80651e66;padding:12px;border-radius:13px;margin:8px 0}
+    .item strong{color:var(--gold)}
+    .item small{display:block;color:#aaa;margin-top:4px}
+    .pill{display:inline-block;border-radius:30px;padding:5px 10px;background:#33290d;color:#ffe28a;font-size:11px}
+    .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:40;display:flex;justify-content:space-around;gap:3px;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:#080808f2;backdrop-filter:blur(15px);border-top:1px solid #8e711f}
+    .nav-btn{flex:1;border:0;background:transparent;color:#aaa;padding:7px 2px;border-radius:10px;font-size:10px}
+    .nav-btn span{display:block;font-size:19px;margin-bottom:3px}
+    .nav-btn.active{background:#3a2e0d;color:var(--gold);font-weight:bold}
+    .modal{position:fixed;inset:0;background:#000d;z-index:70;display:none;align-items:center;justify-content:center;padding:16px}
+    .modal.open{display:flex}
+    .modal-box{width:min(100%,450px);max-height:90vh;overflow:auto;background:#111;border:1px solid var(--gold);border-radius:20px;padding:20px;box-shadow:0 0 40px #000}
+    .modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .viewer{position:fixed;inset:0;z-index:80;background:#050505;display:none;flex-direction:column}
+    .viewer.open{display:flex}
+    .viewer iframe{border:0;width:100%;flex:1;background:#fff}
+    .viewer-head{display:flex;align-items:center;justify-content:space-between;padding:12px;background:#141414;border-bottom:1px solid var(--gold)}
+    .viewer-head strong{color:var(--gold)}
+    .status{font-size:12px;color:#bbb}
+    .hidden{display:none!important}
+    footer{text-align:center;color:#888;font-size:11px;padding:25px 10px}
+    a{color:#f3d36d}
+    @media(min-width:700px){body{padding-bottom:0}.bottom-nav{position:sticky;top:64px;bottom:auto;max-width:1050px;margin:12px auto;border:1px solid #8e711f;border-radius:16px}.nav-btn{font-size:12px}.nav-btn span{display:inline;margin-left:5px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">⚖</div>
+      <div><div class="brand-name">NIZAM ARABIC</div><div class="brand-sub">النظام الدبلوماسي المتكامل</div></div>
+    </div>
+    <div class="top-actions">
+      <span class="pill" id="connectionState">وضع المعاينة</span>
+      <button class="icon-btn" id="loginOpen" aria-label="تسجيل الدخول">👤 دخول</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <img class="hero-logo" src="./icons/icon-192.png" alt="شعار Nizam Arabic">
+      <h1>NIZAM ARABIC</h1>
+      <div class="subtitle">✦ النظام الدبلوماسي الملكي ✦</div>
+      <p>منصة موحدة لعرض المستندات والملفات والمصادر والصور، مع لوحة إدارة آمنة بعد ربط Firebase.</p>
+      <div class="row" style="justify-content:center;margin-top:12px">
+        <button class="btn" id="installBtn">📲 تثبيت التطبيق</button>
+        <a class="btn secondary" href="https://wa.me/967739814500" target="_blank" rel="noopener">💬 واتساب</a>
+      </div>
+    </section>
+
+    <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+      <button class="nav-btn active" data-target="home"><span>🏠</span>الرئيسية</button>
+      <button class="nav-btn" data-target="drive"><span>📂</span>Drive</button>
+      <button class="nav-btn" data-target="documents"><span>📄</span>الملفات</button>
+      <button class="nav-btn" data-target="gallery"><span>🖼️</span>المعرض</button>
+      <button class="nav-btn" data-target="sources"><span>🌐</span>المصادر</button>
+      <button class="nav-btn" data-target="contact"><span>☎️</span>تواصل</button>
+    </nav>
+
+    <section id="home" class="section active">
+      <div class="card">
+        <h2>مرحباً بك في Nizam Arabic</h2>
+        <p class="muted">تصفح أقسام المنصة من شريط التنقل. هذه نسخة معاينة؛ لن تُنشر ملفات خاصة أو محتويات غير معتمدة.</p>
+        <div class="grid">
+          <button class="tile" data-go="documents"><span class="emoji">📄</span><strong>المستندات</strong><small>ملفات وروابط العرض</small></button>
+          <button class="tile" data-go="drive"><span class="emoji">📂</span><strong>Google Drive</strong><small>مجلدات العرض</small></button>
+          <button class="tile" data-go="gallery"><span class="emoji">🖼️</span><strong>المعرض</strong><small>الصور والمواد المرئية</small></button>
+          <button class="tile" data-go="sources"><span class="emoji">🌐</span><strong>المصادر</strong><small>روابط ومراجع موثقة</small></button>
+          <a class="tile" href="https://wa.me/967739814500" target="_blank" rel="noopener"><span class="emoji">💬</span><strong>واتساب</strong><small>التواصل المباشر</small></a>
+          <button class="tile" data-go="contact"><span class="emoji">☎️</span><strong>التواصل</strong><small>بيانات الاتصال</small></button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>مجلدات Google Drive</h3>
+        <div class="row">
+          <button class="btn blue" data-drive="18rwJiH1nHvaeM2IEqvchnG-m4W5v_UAK">فتح المجلد الأول</button>
+          <button class="btn secondary" data-drive="11L1PqwOop6jHjirQ5Q6geNskYsbllD8Z">فتح المجلد الثاني</button>
+        </div>
+        <p class="muted">تتطلب ملفات Drive صلاحية مشاركة مناسبة. لا يمكن ضمان منع النسخ أو التنزيل إذا كانت صلاحيات Google Drive تسمح بذلك.</p>
+      </div>
+      <div class="card">
+        <h3>حالة المشروع</h3>
+        <div class="notice">الموقع في وضع المعاينة. تسجيل الدخول والإدارة السحابية يتطلبان إضافة إعدادات Firebase وتطبيق قواعد الأمان المرفقة.</div>
+      </div>
+    </section>
+
+    <section id="drive" class="section">
+      <div class="card">
+        <h2>📂 Google Drive</h2>
+        <p class="muted">اختر مجلداً لعرضه. إذا لم يظهر المحتوى، تحقق من إعدادات مشاركة المجلد في Google Drive.</p>
+        <div class="row">
+          <button class="btn blue" data-drive="18rwJiH1nHvaeM2IEqvchnG-m4W5v_UAK">المجلد الأول</button>
+          <button class="btn secondary" data-drive="11L1PqwOop6jHjirQ5Q6geNskYsbllD8Z">المجلد الثاني</button>
+        </div>
+        <div id="driveFrameWrap" class="hidden" style="height:62vh;margin-top:12px">
+          <iframe id="driveFrame" title="مجلد Google Drive" style="width:100%;height:100%;border:0;border-radius:12px;background:white"></iframe>
+        </div>
+        <p><a id="driveExternal" href="#" target="_blank" rel="noopener" class="hidden">فتح المجلد في Google Drive</a></p>
+      </div>
+    </section>
+
+    <section id="documents" class="section">
+      <div class="card">
+        <h2>📄 المستندات والملفات</h2>
+        <p class="muted">تظهر هنا الروابط التي أضافها المدير بعد تفعيل Firebase. لا يتم رفع الملفات إلى هذا الموقع؛ أضف رابط مشاركة آمن من Drive.</p>
+        <div id="documentsList"><div class="notice">لا توجد مستندات مضافة في نسخة المعاينة.</div></div>
+      </div>
+      <div class="card admin-only hidden">
+        <h3>إضافة مستند (للمدير)</h3>
+        <div class="field"><label for="docTitle">عنوان المستند</label><input id="docTitle" maxlength="120" placeholder="مثال: وثيقة تعريفية"></div>
+        <div class="field"><label for="docType">نوع المستند</label><select id="docType"><option>مستند رسمي</option><option>PDF</option><option>عرض تقديمي</option><option>صورة</option><option>مصدر</option></select></div>
+        <div class="field"><label for="docUrl">رابط العرض</label><input id="docUrl" type="url" placeholder="https://drive.google.com/..."></div>
+        <button class="btn block" id="addDocument">حفظ المستند</button>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <div class="card">
+        <h2>🖼️ المعرض</h2>
+        <p class="muted">المعرض جاهز لإضافة روابط الصور المعتمدة. لم يتم إدراج صورة شخصية أو شعار غير مرفق.</p>
+        <div class="grid">
+          <div class="tile"><span class="emoji">⚖️</span><strong>هوية Nizam</strong><small>رمز مؤقت للمعاينة</small></div>
+          <div class="tile"><span class="emoji">📜</span><strong>الوثائق</strong><small>تضاف بعد الاعتماد</small></div>
+          <div class="tile"><span class="emoji">🌐</span><strong>المصادر</strong><small>صور وروابط مرجعية</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sources" class="section">
+      <div class="card">
+        <h2>🌐 المصادر</h2>
+        <p class="muted">قائمة روابط ومراجع يمكن للمدير إدارتها بعد إعداد قاعدة البيانات.</p>
+        <div id="sourcesList"><div class="notice">لا توجد مصادر مضافة في نسخة المعاينة.</div></div>
+      </div>
+      <div class="card admin-only hidden">
+        <h3>إضافة مصدر (للمدير)</h3>
+        <div class="field"><label for="sourceTitle">اسم المصدر</label><input id="sourceTitle" maxlength="120" placeholder="اسم الجهة أو المرجع"></div>
+        <div class="field"><label for="sourceUrl">رابط المصدر</label><input id="sourceUrl" type="url" placeholder="https://..."></div>
+        <div class="field"><label for="sourceDescription">وصف مختصر</label><textarea id="sourceDescription" maxlength="500" placeholder="وصف المصدر"></textarea></div>
+        <button class="btn block" id="addSource">إضافة المصدر</button>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="card" style="text-align:center">
+        <h2>☎️ تواصل معنا</h2>
+        <div class="brand-mark" style="margin:10px auto 15px;width:70px;height:70px;font-size:38px">⚖</div>
+        <h3>NIZAM ARABIC</h3>
+        <p class="muted">النظام الدبلوماسي المتكامل</p>
+        <a class="btn green" href="https://wa.me/967739814500?text=مرحباً،%20أريد%20الاستفسار%20عن%20Nizam%20Arabic" target="_blank" rel="noopener">مراسلة واتساب</a>
+        <a class="btn secondary" href="tel:+967739814500">اتصال هاتفي</a>
+        <div class="field" style="text-align:right;margin-top:18px"><label for="contactName">الاسم</label><input id="contactName" placeholder="اسمك"></div>
+        <div class="field" style="text-align:right"><label for="contactMessage">الرسالة</label><textarea id="contactMessage" placeholder="اكتب رسالتك"></textarea></div>
+        <button class="btn block" id="sendWhatsApp">إرسال الرسالة عبر واتساب</button>
+      </div>
+    </section>
+
+    <section id="admin" class="section">
+      <div class="card">
+        <h2>👑 لوحة المدير</h2>
+        <p class="muted" id="accountStatus">لم يتم تسجيل الدخول.</p>
+        <div id="clientList" class="muted">إدارة حسابات المستخدمين تتطلب صلاحية مدير Firebase.</div>
+      </div>
+    </section>
+
+    <footer>© <span id="year"></span> NIZAM ARABIC · نسخة معاينة قابلة للتطوير</footer>
+  </main>
+
+  <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-label="تسجيل الدخول">
+    <div class="modal-box">
+      <div class="modal-head"><h2 style="color:var(--gold);margin:0">تسجيل الدخول</h2><button class="icon-btn" id="authClose">✕</button></div>
+      <p class="muted">استخدم حساب Firebase. لا توجد كلمة مرور افتراضية أو كلمة مرور مدير داخل الكود.</p>
+      <div class="field"><label for="authEmail">البريد الإلكتروني</label><input id="authEmail" type="email" autocomplete="username" placeholder="name@example.com"></div>
+      <div class="field"><label for="authPassword">كلمة المرور</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="كلمة مرور حسابك"></div>
+      <button class="btn block" id="signIn">دخول</button>
+      <button class="btn secondary block" id="signUp">إنشاء حساب عميل</button>
+      <button class="btn secondary block" id="signOut">تسجيل الخروج</button>
+      <p class="status" id="authMessage" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="viewer" id="viewer">
+    <div class="viewer-head"><strong id="viewerTitle">عرض المستند</strong><button class="btn red" id="viewerClose">إغلاق ✕</button></div>
+    <iframe id="viewerFrame" title="عارض المستند"></iframe>
+  </div>
+  <div id="toast" class="hidden" style="position:fixed;left:12px;right:12px;bottom:95px;z-index:100;background:#25200f;border:1px solid var(--gold);padding:12px;border-radius:12px;text-align:center;color:#ffe89a"></div>
+
+  <script src="./firebase-config.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
